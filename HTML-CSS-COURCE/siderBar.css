@@ -1,0 +1,32 @@
+.SiderBar {
+    background-color: #fff;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    top: 55px;
+    width: 72px;
+    z-index: 150;
+    padding-top: 5px;
+}
+.siderbarLink {
+    height: 74px;
+    margin: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.siderbarLink:hover {
+    background-color: rgb(239, 239, 239);
+    cursor: pointer;
+}
+.siderbarLink img {
+    height: 40px;
+    height: 24px;
+    margin-bottom: 3px;
+}
+.siderbarLink div {
+    font-family: Roboto, Arial;
+    font-size: 10px;
+    font-weight: 500;
+}

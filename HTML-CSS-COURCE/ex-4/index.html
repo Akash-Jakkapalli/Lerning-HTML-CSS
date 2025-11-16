@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .friends {
+            width: 220px;
+            height: 340px;
+            display: inline-block;
+            margin: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, .2) ;
+        }
+        .catImg {
+            width: 220px;
+            height: 200px;
+            object-fit: cover;
+        }
+        .nameOfCat {
+            font-size: 150%;
+            font-weight: bold;
+            padding-left: 10px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            
+        }
+        .followers {
+            font-size: 120%;
+            padding-left: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            color: rgb(95, 95, 95);
+        }
+        .addButton {
+            margin-left: 10px;
+            width: 100px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            background-color: rgb(73, 147, 221);
+            color: #fff;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="friends">
+        <img class="catImg" src="cat.jpg" alt="">
+        <p class="nameOfCat">Oliver</p>
+        <p class="followers">2 mutual friends</p>
+        <button class="addButton">Add Friend</button>
+    </div>
+
+    <div class="friends">
+        <img class="catImg" src="dog.webp" alt="">
+        <p class="nameOfCat">Rex</p>
+        <p class="followers">4 mutual friends</p>
+        <button class="addButton">Add Friend</button>
+    </div>
+
+    <div class="friends">
+        <img class="catImg" src="macaw.avif" alt="">
+        <p class="nameOfCat">Macaw</p>
+        <p class="followers">1 mutual friends</p>
+        <button class="addButton">Add Friend</button>
+    </div>
+
+</body>
+</html>

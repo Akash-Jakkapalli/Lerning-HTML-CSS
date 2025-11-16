@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Ticket Booking</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #1976d2;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+  }
+
+  .search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 25px;
+    margin: 25px auto;
+    width: 80%;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  input, select, button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #1259a8;
+  }
+
+  .bus-list {
+    width: 80%;
+    margin: 20px auto;
+  }
+
+  .bus-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bus-details h3 {
+    margin: 0;
+  }
+
+  .bus-details p {
+    margin: 5px 0;
+    color: #555;
+  }
+
+  .price {
+    font-size: 20px;
+    color: green;
+    font-weight: bold;
+  }
+
+  /* Seat selection modal */
+  .modal {
+    display: none;
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+  }
+
+  .seats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .seat {
+    background: #ddd;
+    border-radius: 6px;
+    text-align: center;
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .seat.selected {
+    background: #1976d2;
+    color: white;
+  }
+
+  .seat.booked {
+    background: #999;
+    cursor: not-allowed;
+  }
+
+  .confirm-btn {
+    margin-top: 15px;
+    width: 100%;
+    background: green;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .summary {
+    text-align: center;
+    background: white;
+    width: 50%;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>🚌 Bus Ticket Booking</header>
+
+<div class="search-box">
+  <div>
+    <label>From:</label><br>
+    <select id="from">
+      <option value="">Select</option>
+      <option>Udaipur, Rajasthan</option>
+      <option>Jaisalmer, Rajasthan</option>
+      <option>Jaipur, Rajasthan</option>
+      <option>Delhi</option>
+    </select>
+  </div>
+  <div>
+    <label>To:</label><br>
+    <select id="to">
+      <option value="">Select</option>
+      <option>Udaipur, Rajasthan</option>
+      <option>Jaisalmer, Rajasthan</option>
+      <option>Jaipur, Rajasthan</option>
+      <option>Delhi</option>
+    </select>
+  </div>
+  <div>
+    <label>Date:</label><br>
+    <input type="date" id="date">
+  </div>
+  <button onclick="searchBuses()">SEARCH</button>
+</div>
+
+<div class="bus-list" id="busList"></div>
+
+<!-- Seat Selection Modal -->
+<div class="modal" id="seatModal">
+  <div class="modal-content">
+    <h3>Select Seats</h3>
+    <div class="seats" id="seats"></div>
+    <p id="selectedSeats" style="margin-top:10px;">Selected: None</p>
+    <button class="confirm-btn" onclick="confirmBooking()">Continue Booking</button>
+  </div>
+</div>
+
+<!-- Booking Summary -->
+<div class="summary" id="summary"></div>
+
+<script>
+const buses = [
+  {name: "Deepak Travels", time: "21:30", duration: "11h 30m", price: 522, seatsLeft: 20},
+  {name: "Jain Parshwanath Travels", time: "19:25", duration: "13h 05m", price: 600, seatsLeft: 41}
+];
+
+function searchBuses() {
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+  const date = document.getElementById("date").value;
+  const busList = document.getElementById("busList");
+
+  if (!from || !to || !date) {
+    alert("Please fill all details!");
+    return;
+  }
+
+  if (from === to) {
+    alert("From and To cannot be same!");
+    return;
+  }
+
+  busList.innerHTML = "";
+  buses.forEach((bus, i) => {
+    busList.innerHTML += `
+      <div class="bus-card">
+        <div class="bus-details">
+          <h3>${bus.name}</h3>
+          <p>${bus.time} | ${bus.duration}</p>
+          <p>${bus.seatsLeft} Seats Left</p>
+        </div>
+        <div>
+          <p class="price">₹${bus.price}</p>
+          <button onclick="openSeatModal(${i})">Select Seats</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+let selectedBus = null;
+let selectedSeatNumbers = [];
+
+function openSeatModal(index) {
+  selectedBus = buses[index];
+  selectedSeatNumbers = [];
+  const seatModal = document.getElementById("seatModal");
+  const seatsDiv = document.getElementById("seats");
+  seatsDiv.innerHTML = "";
+
+  for (let i = 1; i <= 20; i++) {
+    const seat = document.createElement("div");
+    seat.classList.add("seat");
+    seat.innerText = i;
+    seat.onclick = function() {
+      if (seat.classList.contains("booked")) return;
+      seat.classList.toggle("selected");
+      if (seat.classList.contains("selected")) selectedSeatNumbers.push(i);
+      else selectedSeatNumbers = selectedSeatNumbers.filter(s => s !== i);
+      document.getElementById("selectedSeats").innerText = 
+        selectedSeatNumbers.length ? "Selected: " + selectedSeatNumbers.join(", ") : "Selected: None";
+    };
+    seatsDiv.appendChild(seat);
+  }
+
+  seatModal.style.display = "flex";
+}
+
+function confirmBooking() {
+  if (selectedSeatNumbers.length === 0) {
+    alert("Please select at least one seat!");
+    return;
+  }
+
+  document.getElementById("seatModal").style.display = "none";
+
+  const totalPrice = selectedSeatNumbers.length * selectedBus.price;
+  const summary = document.getElementById("summary");
+  summary.innerHTML = `
+    <h3>Booking Summary</h3>
+    <p><b>Bus:</b> ${selectedBus.name}</p>
+    <p><b>Seats:</b> ${selectedSeatNumbers.join(", ")}</p>
+    <p><b>Total Fare:</b> ₹${totalPrice}</p>
+    <button onclick="alert('🎉 Booking Confirmed!')">Confirm Booking</button>
+  `;
+  summary.style.display = "block";
+}
+
+// Close modal on outside click
+window.onclick = function(e) {
+  const modal = document.getElementById("seatModal");
+  if (e.target === modal) modal.style.display = "none";
+}
+</script>
+
+</body>
+</html>

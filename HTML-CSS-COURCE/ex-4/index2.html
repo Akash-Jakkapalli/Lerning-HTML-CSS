@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .follow {
+            width: 500px;
+            height: 100px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            display: inline-block;            
+        }
+        .catImg {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 10px;
+
+            
+        }
+        .tweet-content {
+            display: flex;
+            align-items: center; 
+            justify-content: space-between;
+            width: 80%;
+            display: inline-block;
+        }
+        .text {
+            font-size: 150%;
+            margin: 10px;
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            display: inline-block;
+        }
+        .tweet {
+            width: 100px;
+            height: 40px;
+            border-radius: 50px;
+            border: none;
+            background-color: rgb(95, 188, 242);
+            font-size: 130%;
+            font-weight: bolder;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="follow">
+        <img class="catImg" src="cat.jpg" alt="">
+        <div class="tweet-content">
+            <p class="text">What's happening?</p>
+            <button class="tweet">Tweet</button>
+        </div>
+    </div>
+</body>
+</html>

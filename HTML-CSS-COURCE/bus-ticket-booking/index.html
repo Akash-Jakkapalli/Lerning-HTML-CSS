@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bus Ticket Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #3f87a6, #ebf8e1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background-color: #3f87a6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #336f85;
+    }
+
+    .ticket {
+      margin-top: 20px;
+      background: #f1f1f1;
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .ticket h3 {
+      text-align: center;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🚌 Bus Ticket Booking</h2>
+
+    <label for="from">From:</label>
+    <select id="from">
+      <option value="">Select Source</option>
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Bangalore">Bangalore</option>
+      <option value="Chennai">Chennai</option>
+      <option value="Mumbai">Mumbai</option>
+    </select>
+
+    <label for="to">To:</label>
+    <select id="to">
+      <option value="">Select Destination</option>
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Bangalore">Bangalore</option>
+      <option value="Chennai">Chennai</option>
+      <option value="Mumbai">Mumbai</option>
+    </select>
+
+    <label for="date">Travel Date:</label>
+    <input type="date" id="date">
+
+    <label for="seats">Number of Seats:</label>
+    <input type="number" id="seats" min="1" max="10" placeholder="Enter seats">
+
+    <button onclick="bookTicket()">Book Ticket</button>
+
+    <div class="ticket" id="ticket">
+      <h3>Booking Confirmed ✅</h3>
+      <p><b>From:</b> <span id="tFrom"></span></p>
+      <p><b>To:</b> <span id="tTo"></span></p>
+      <p><b>Date:</b> <span id="tDate"></span></p>
+      <p><b>Seats:</b> <span id="tSeats"></span></p>
+      <p><b>Total Fare:</b> ₹<span id="tFare"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function bookTicket() {
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      const date = document.getElementById("date").value;
+      const seats = parseInt(document.getElementById("seats").value);
+      const ticketDiv = document.getElementById("ticket");
+
+      if (!from || !to || !date || !seats) {
+        alert("Please fill all details!");
+        return;
+      }
+
+      if (from === to) {
+        alert("Source and destination cannot be the same!");
+        return;
+      }
+
+      const farePerSeat = 500;
+      const totalFare = farePerSeat * seats;
+
+      document.getElementById("tFrom").innerText = from;
+      document.getElementById("tTo").innerText = to;
+      document.getElementById("tDate").innerText = date;
+      document.getElementById("tSeats").innerText = seats;
+      document.getElementById("tFare").innerText = totalFare;
+
+      ticketDiv.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
